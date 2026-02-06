@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>🎉 لعبة أسئلة السهرة</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #1e1e2f, #2b2b45);
+        color: #fff;
+        margin: 0;
+        padding: 20px;
+        text-align: center;
+    }
+    h1 {
+        margin-bottom: 10px;
+    }
+    .question-box {
+        background: #ffffff15;
+        padding: 20px;
+        border-radius: 15px;
+        margin: 20px auto;
+        max-width: 700px;
+        font-size: 20px;
+    }
+    button {
+        font-size: 18px;
+        padding: 10px 25px;
+        margin: 10px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+    .yes {
+        background: #2ecc71;
+        color: #000;
+    }
+    .no {
+        background: #e74c3c;
+        color: #000;
+    }
+    button:hover {
+        transform: scale(1.05);
+        opacity: 0.9;
+    }
+    .counter {
+        margin-top: 15px;
+        font-size: 16px;
+        opacity: 0.8;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🎮 لعبة أسئلة السهرة</h1>
+<p>جاوبوا بصراحة… والضحك مضمون 😂</p>
+
+<div class="question-box" id="question">❓ هل تعتبر نفسك شخص محظوظ؟ 🍀</div>
+
+<button class="yes" onclick="answer()">✅ نعم</button>
+<button class="no" onclick="answer()">❌ لا</button>
+
+<div class="counter" id="counter">السؤال 1 / 120</div>
+
+<script>
+const questions = [
+"😄 هل تعتبر نفسك شخص محظوظ؟ 🍀",
+"🧠 هل تحب التفكير أكثر من الكلام؟",
+"😂 هل ضحكت مرة لدرجة دمعت عيونك؟",
+"🤫 هل عندك سر ما يعرفه حتى أقرب الناس لك؟",
+"🎮 هل الألعاب تضيّع وقتك؟",
+"🔥 هل تعتبر نفسك شخص جريء؟",
+"😴 هل تحب السهر أكثر من النوم المبكر؟",
+"🎵 هل في أغنية تعيشك ذكريات قوية؟",
+"🎬 هل في فيلم أثر فيك نفسيًا؟",
+"🤯 هل تخاف من المستقبل؟",
+"😎 هل تثق بنفسك؟",
+"💔 هل سبق وانكسرت عاطفيًا؟",
+"😂 هل صارتلك فضيحة وتضحك عليها الآن؟",
+"🤝 هل تسامح بسهولة؟",
+"😈 هل تحب المخاطرة؟",
+"🏝️ هل تحب العزلة أحيانًا؟",
+"📱 هل تقدر تعيش يوم بدون هاتف؟",
+"🎯 هل تعتبر نفسك طموح؟",
+"🤔 هل تفكر كثير قبل النوم؟",
+"💪 هل مرّيت بتجربة قوّتك؟",
+"😅 هل تضحك حتى لو كنت متضايق؟",
+"🎉 هل تحب المفاجآت؟",
+"😤 هل تغضب بسرعة؟",
+"🕶️ هل تحب تكون غامض؟",
+"📚 هل تحب تتعلم أشياء جديدة؟",
+"🎧 هل الموسيقى تغيّر مزاجك؟",
+"😬 هل ندمت على قرار قديم؟",
+"👀 هل تحب مراقبة الناس؟",
+"🔥 هل تعتبر نفسك شخص صريح؟",
+"💭 هل تفكر بالماضي كثيرًا؟"
+];
+
+// تكرار الأسئلة حتى نوصل 120
+while (questions.length < 120) {
+    questions.push(questions[questions.length % 30]);
+}
+
+let index = 0;
+
+function answer() {
+    index++;
+    if (index < questions.length) {
+        document.getElementById("question").innerText = questions[index];
+        document.getElementById("counter").innerText = 
+            `السؤال ${index + 1} / 120`;
+    } else {
+        document.getElementById("question").innerText =
+            "🎉 خلصتوا اللعبة! سهرة أسطورية 🔥😂";
+        document.getElementById("counter").innerText = "👏👏👏";
+    }
+}
+</script>
+
+</body>
+</html>
